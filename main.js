@@ -5,16 +5,16 @@ function updateStream(state, action){
 
 // Objeto de la pizarra
 class Picture {
-  constructor(width, heigth, pixels) {
+  constructor(width, height, pixels) {
     this.width = width
-    this.heigth = heigth
+    this.height = height
     this.pixels = pixels
   }
 
   // Pizarra vacia
-  static empty(width, heigth, color) {
-    let pixels = new Array(width * heigth).fill(color);
-    return new Picture(width, heigth, pixels);
+  static empty(width, height, color) {
+    let pixels = new Array(width * height).fill(color);
+    return new Picture(width, height, pixels);
   }
 
   // Trazado de pixeles
@@ -28,7 +28,7 @@ class Picture {
     for (let { x, y, color } of pixels) {
       copy[x + y * this.width] = color;
     }
-    return new Picture(this.width, this.heigth, copy);
+    return new Picture(this.width, this.height, copy);
   }
 }
 
@@ -65,5 +65,18 @@ class PictureCanvas{
     if (this.picture === picture) return;
     this.picture = picture;
     drawPicture(this.picture, this.dom, scale);
+  }
+}
+function drawPicture(picture, canvas, scale) {
+  canvas.width = picture.width * scale; // Definir el ancho
+  canvas.height = picture.height * scale; // Definir el alto
+  let cx = canvas.getContext("2d"); // Llamar a las propiedas para dibujar
+
+  // Recorre todo el canvas y coloca los pixeles
+  for(let y = 0; y < picture.height; y++) {
+    for(let x = 0; x < picture.width; x++){
+      cx.fillStyle = picture.pixel(x, y);
+      cx.fillRect(x * scale, y * scale, scale, scale);
+    }
   }
 }
