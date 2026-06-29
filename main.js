@@ -45,3 +45,25 @@ function elt(type, props, ...children){
 document.body.appendChild(elt("button", {
   onclick: () => console.log("clic")
 }, "BOTON"))
+
+
+// Dimension del canvas
+const scale = 0;
+
+// Dibujar o trazar pixeles en el canvas
+class PictureCanvas{
+  constructor(picture, pointerDowm) {
+    this.dom = elt("canvas", { // crear un elemento canvas
+      onmousedowm: event => this.mouse(event, pointerDowm), // activacion del boton del mouse cuando se presiona
+      ontouchstart: event => this.touch(event, pointerDowm) //  activacion del panel cuando se toca
+    });
+    this.syncState(picture); // Actualiza el estado
+  }
+
+  // Recive una nueva imagen
+  syncState(picture){
+    if (this.picture === picture) return;
+    this.picture = picture;
+    drawPicture(this.picture, this.dom, scale);
+  }
+}
