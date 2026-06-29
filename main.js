@@ -1,3 +1,8 @@
+// Actualizar el estado
+function updateStream(state, action){
+  return { ...state, ...action};
+}
+
 // Objeto de la pizarra
 class Picture {
   constructor(width, heigth, pixels) {
@@ -13,7 +18,7 @@ class Picture {
   }
 
   // Trazado de pixeles
-  pixels(x, y) {
+  pixel(x, y) {
     return this.pixels[x + y * this.width];
   }
 
@@ -26,3 +31,17 @@ class Picture {
     return new Picture(this.width, this.heigth, copy);
   }
 }
+
+function elt(type, props, ...children){
+  let dom = document.createElement(type); // crea un elemento dom
+  if (props) Object.assign(dom, props); // clonar dom a props
+  for (let child of children) {
+    if (typeof child != "string") dom.appendChild(child); // si es verdadero: abre un nodo hijo
+    else dom.appendChild(document.createTextNode(child)); // si es falso: crear un nodo de texto
+  }
+  return dom;
+}
+
+document.body.appendChild(elt("button", {
+  onclick: () => console.log("clic")
+}, "BOTON"))
